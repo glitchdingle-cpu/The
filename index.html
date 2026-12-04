@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMGQxMTEzIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhkNWNiIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNCAyM2gyNHY0SDR6IiBmaWxsPSIjYzg3OTJlIi8+PC9zdmc+">
 <title>GREY ZONE — Urban Combat Prototype</title>
 <style>
   :root{
@@ -2781,18 +2782,20 @@ const GUN = {
   metalWorn: std({ color: 0x3c4243, metalness: 0.9, roughness: 0.5, envMapIntensity: 0.85 }),
   steel: std({ color: 0x6a6f6f, metalness: 1.0, roughness: 0.3, envMapIntensity: 1.15 }),
   darkSteel: std({ color: 0x383e3f, metalness: 0.95, roughness: 0.38, envMapIntensity: 1.0 }),
-  wood: std({ map: gunWoodTex, normalMap: gunWoodN, color: 0x8f5d34, roughness: 0.5, metalness: 0.02, envMapIntensity: 0.5 }),
-  woodDark: std({ map: gunWoodTex, normalMap: gunWoodN, color: 0x5a3a22, roughness: 0.6, metalness: 0.02, envMapIntensity: 0.42 }),
+  wood: std({ map: gunWoodTex, normalMap: gunWoodN, color: 0x7b4c2d, roughness: 0.54, metalness: 0.02, envMapIntensity: 0.46 }),
+  woodDark: std({ map: gunWoodTex, normalMap: gunWoodN, color: 0x4a2f1c, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.4 }),
   poly: std({ color: 0x191b1a, roughness: 0.82, metalness: 0.05 }),
   rubber: std({ color: 0x121413, roughness: 0.96, metalness: 0.0 }),
   brass: std({ color: 0xb58a3f, roughness: 0.3, metalness: 0.94, envMapIntensity: 1.3 }),
+  sightDot: std({ color: 0x2a0d04, emissive: 0xff5a1a, emissiveIntensity: 2.4, roughness: 0.34, metalness: 0.1 }),
   lens: new THREE.MeshStandardMaterial({ color: 0xe7f2ff, emissive: 0xbfe0ff, emissiveIntensity: 0.0, roughness: 0.18, metalness: 0.1 }),
 };
 
+const WEAPON_SCALE = 0.72;
 const weaponRoot = new THREE.Group();
-weaponRoot.position.set(0.16, -0.135, -0.66);
-weaponRoot.rotation.set(0.016, 0.045, 0.008);
-weaponRoot.scale.setScalar(0.72);
+weaponRoot.position.set(0.19, -0.15, -0.70);
+weaponRoot.rotation.set(0.016, 0.28, 0.008);
+weaponRoot.scale.setScalar(WEAPON_SCALE);
 weaponCamera.add(weaponRoot);
 
 function wmesh(parent, geo, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
@@ -2885,9 +2888,9 @@ wbox(receiver, 0.016, 0.030, 0.010, GUN.darkSteel, 0, -0.088, -0.033, 0.1);
 
 /* rear sight block */
 wbox(receiver, 0.054, 0.030, 0.050, GUN.metal, 0, 0.098, -0.102, 0, 0, 0, 0.004);
-wbox(receiver, 0.014, 0.027, 0.030, GUN.metal, -0.015, 0.126, -0.102);
-wbox(receiver, 0.014, 0.027, 0.030, GUN.metal, 0.015, 0.126, -0.102);
-wbox(receiver, 0.011, 0.010, 0.028, GUN.poly, 0, 0.121, -0.098);
+wbox(receiver, 0.011, 0.021, 0.028, GUN.metal, -0.015, 0.1215, -0.102);
+wbox(receiver, 0.011, 0.021, 0.028, GUN.metal, 0.015, 0.1215, -0.102);
+wbox(receiver, 0.011, 0.008, 0.028, GUN.poly, 0, 0.111, -0.098);
 wbox(receiver, 0.034, 0.006, 0.036, GUN.darkSteel, 0, 0.113, -0.100);
 wcyl(receiver, 0.008, 0.008, 0.008, GUN.steel, 0.026, 0.104, -0.116, 0, 0, Math.PI / 2, 10);
 
@@ -3072,6 +3075,8 @@ for (const s of [-1, 1]) {
 }
 wbox(weaponRoot, 0.006, 0.040, 0.006, GUN.steel, 0, 0.104, -0.694);
 wcyl(weaponRoot, 0.007, 0.007, 0.010, GUN.steel, 0, 0.123, -0.694, 0, 0, 0, 8);
+/* high-visibility front sight bead */
+wmesh(weaponRoot, new THREE.SphereGeometry(0.0058, 12, 8), GUN.sightDot, 0, 0.1285, -0.696);
 /* bayonet lug + cleaning rod */
 wbox(weaponRoot, 0.022, 0.020, 0.036, GUN.metal, 0, -0.030, -0.705);
 wcyl(weaponRoot, 0.0045, 0.0045, 0.305, GUN.steel, 0, -0.036, -0.545, Math.PI / 2, 0, 0, 8);
@@ -3517,7 +3522,7 @@ const keys = { w: false, a: false, s: false, d: false, shift: false, space: fals
 const player = {
   pos: new THREE.Vector3(-10.55, 0.14, 12.2),
   vel: new THREE.Vector3(),
-  yaw: -0.22, pitch: -0.025, roll: 0,
+  yaw: -1.5, pitch: -0.025, roll: 0,
   eye: EYE_STAND, height: H_STAND,
   crouched: false, onGround: true, wasAir: false,
   bobPhase: 0, stepDist: 0, landKick: 0, shake: 0,
@@ -3538,7 +3543,18 @@ const _right = new THREE.Vector3();
 const _up = new THREE.Vector3();
 const _seg = new THREE.Vector3();
 const _muzzle = new THREE.Vector3();
+const _muzzleLocal = new THREE.Vector3();
 const _tmpV = new THREE.Vector3();
+/* Project the rifle's on-screen muzzle into world space so the flash and
+   tracer start exactly where the barrel appears, even in the canted hip pose. */
+function screenMuzzle(out) {
+  _muzzleLocal.set(0, 0.004, -0.848);
+  weaponRoot.localToWorld(_muzzleLocal);
+  const depth = _muzzleLocal.length();
+  _muzzleLocal.project(weaponCamera);
+  _muzzleLocal.unproject(camera).sub(camera.position).normalize();
+  return out.copy(camera.position).addScaledVector(_muzzleLocal, depth);
+}
 
 function circleOverlap(c, x, z, r) {
   const nx = clamp(x, c.cx - c.hx, c.cx + c.hx);
@@ -3683,8 +3699,8 @@ function updateWeapon(dt, time) {
   let insp = 0;
   if (GAME.inspectT > 0) insp = Math.sin(Math.PI * (1 - GAME.inspectT / GAME.inspectDur));
 
-  const hipX = 0.16, hipY = -0.135, hipZ = -0.66;
-  const adsX = 0.0, adsY = -0.0864, adsZ = -0.25;
+  const hipX = 0.19, hipY = -0.15, hipZ = -0.70;
+  const adsX = 0.0, adsY = -0.092, adsZ = -0.25;
   let tx = lerp(hipX, adsX, ads);
   let ty = lerp(hipY, adsY, ads);
   let tz = lerp(hipZ, adsZ, ads);
@@ -3720,7 +3736,7 @@ function updateWeapon(dt, time) {
   weaponRoot.position.z = damp(weaponRoot.position.z, tz, 15, dt);
 
   let rx = lerp(0.016, 0.0, ads) + GAME.kickRot * 0.55 + Math.cos(time * 1.1) * 0.0025 * (1 - ads);
-  let ry = lerp(0.07, 0.0, ads) + GAME.swayX * 0.7;
+  let ry = lerp(0.28, 0.0, ads) + GAME.swayX * 0.7;
   let rz = lerp(0.008, 0.0, ads) - GAME.swayX * 0.4 + Math.sin(time * 0.9) * 0.002 * (1 - ads);
   if (player.sprint) { rx -= 0.28; rz += 0.13; ry += 0.08; }
   if (GAME.reloading) { rx += 0.13 * reloadAnim; rz += 0.62 * reloadAnim; ry -= 0.16 * reloadAnim; }
@@ -3845,10 +3861,7 @@ function fireShot() {
 
   const origin = camera.position.clone();
   const start = origin.clone();
-  _muzzle.copy(camera.position)
-    .addScaledVector(_fwd, lerp(0.66, 0.82, ads))
-    .addScaledVector(_right, lerp(0.17, 0.015, ads))
-    .addScaledVector(_up, lerp(-0.13, -0.062, ads));
+  screenMuzzle(_muzzle);
   const tracer = makeTracer(_muzzle, start);
   BULLETS.push({
     pos: origin.clone(), prev: origin.clone(), vel: dir.multiplyScalar(760),
@@ -4317,8 +4330,9 @@ window.__GZ = {
     if (pos) weaponRoot.position.set(pos[0], pos[1], pos[2]);
     if (rot) weaponRoot.rotation.set(rot[0], rot[1], rot[2]);
     if (scale) weaponRoot.scale.setScalar(scale);
+    else if (!on) weaponRoot.scale.setScalar(WEAPON_SCALE);
   },
-  scene, camera, weaponScene, weaponCamera, weaponRoot, player, game: GAME, targets: TARGETS,
+  scene, camera, weaponScene, weaponCamera, weaponRoot, player, game: GAME, targets: TARGETS, colliders: COLLIDERS,
 };
 </script>
 </body>
